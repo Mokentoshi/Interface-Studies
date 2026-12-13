@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Три интерфейса · Mokentoshi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:5vw;max-width:1450px;background:#f6f5f0;color:#172125;font:16px/1.5 system-ui,sans-serif}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{font-size:14px;border-bottom:1px solid #bbc1bc;padding:18px 0}
+h1{font-size:clamp(38px,6vw,88px);line-height:1.04;letter-spacing:-.05em;margin:8vh 0 24px;font-weight:620}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin:6vh 0}
+a{border-radius:16px;background:white;color:inherit;text-decoration:none;padding:15px;box-shadow:0 6px 26px #15200109;transition:box-shadow .25s}
+a:hover,a:focus-visible{box-shadow:0 12px 32px #10201525;outline:2px solid #247569}
+img{display:block;width:100%;border-radius:9px;aspect-ratio:3/2;object-fit:cover;object-position:top;border:1px solid #dde1de}
+h2{font-size:25px;letter-spacing:-.025em;margin:0}
+.row{margin:19px 6px 0}
+p{color:#48595c;margin:8px 6px 16px}
+strong{font-size:24px;color:#297561}
+footer{border-top:1px solid #bbc1bc;border-bottom:0}
+</style>
+<header><b>Mokentoshi</b><span>Интерфейсы для работы · 01 — 03</span></header>
+<h1>Три задачи.<br>Три интерфейса.</h1>
+<p>Выберите пример. Все данные вымышлены, каждый экран работает локально.</p>
+<main>
+<a href="forma.html"><img src="screens/forma.png" alt="Таблица заказов"><div class="row"><h2>01 · Форма</h2><strong>↗</strong></div><p>Найдите заказ лаборатории, проверьте срок и перейдите от таблицы к доске.</p></a>
+<a href="atlas.html"><img src="screens/atlas.png" alt="Иллюстрации автомобилей"><div class="row"><h2>02 · Атлас</h2><strong>↗</strong></div><p>Сравните лицензии для иллюстрации и выберите формат использования.</p></a>
+<a href="price-review.html"><img src="screens/price-review.png" alt="Аудит товарного прайса"><div class="row"><h2>03 · Прайс</h2><strong>↗</strong></div><p>Проследите, как девять строк превратились в четыре проверенные позиции.</p></a>
+</main>
+<footer><span>HTML · CSS · JavaScript</span><span>Без регистрации и внешних запросов</span></footer>
+</html>

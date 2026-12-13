@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Атлас / Каталог иллюстраций</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.45 "Segoe UI",sans-serif;color:#172131;background:#fcfaf6;margin:0}button{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #d6dae0;border-radius:7px;min-width:122px;padding:12px 19px;font-weight:600}button:hover{border-color:#b44025}button:focus-visible{outline:3px solid #df663f;outline-offset:3px}.primary{background:#a9361b;color:white;border:1px solid #a9361b}.primary:hover{background:#862d18}.wrap{max-width:960px;margin:auto;padding:36px 0}.line,header,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:2px solid #1c2531;padding-bottom:19px}strong{font-size:21px}small,.gray{color:#5c6571}h1{font:normal 45px Georgia;margin-bottom:12px}.eyebrow{font-weight:700;color:#9e3b1a;font-size:12px;letter-spacing:1.9px;text-transform:uppercase}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:30px}
+article{border:1px solid #ddd7cc;padding:23px;background:#fff;border-radius:12px}article svg{margin:20px auto;display:block;width:100%}article h3{margin:4px 0}article button{width:100%;margin-top:12px}footer{margin-top:26px;font-size:13px;color:#626974}
+dialog{border:none;background:white;color:inherit;border-radius:17px;width:min(546px,92vw);padding:30px;box-shadow:0 28px 80px #0f172a4a}dialog::backdrop{background:#14202d85;backdrop-filter:blur(2px)}.x{border:none;min-width:0;padding:0 8px;font-size:24px;color:#686e79}h2{font-size:29px;letter-spacing:-.7px;margin:6px 0}p{margin:8px 0 18px}.offer{display:flex;align-items:center;gap:13px;border:1px solid #dae0e6;border-radius:10px;padding:16px;margin-block:12px;cursor:pointer}.offer:has(input:checked){border-color:#b0472c;background:#fff6ee;box-shadow:inset 0 0 0 1px #b0472c}.offer input{accent-color:#ae3a1c;width:17px;height:17px;margin:0}.offer small{display:block;margin-top:3px}.price{margin-left:auto;font-size:18px;white-space:nowrap}.actions{justify-content:flex-end;margin-top:24px}.note{font-size:13px;color:#627181}output{color:#943b23;font-weight:600}h3{font-size:19px}
+@media(max-width:1000px){.wrap{padding:24px}}@media(max-width:620px){.tiles{grid-template-columns:1fr}dialog{padding:19px}.offer{padding:12px;gap:9px}.price{font-size:15px}.actions{flex-wrap:wrap}.actions button{min-width:105px}h2{font-size:24px}footer{align-items:flex-start;flex-direction:column}}
+</style>
+<main class="wrap"><header><strong>АТЛАС / 02</strong><span>Автомобильные иллюстрации</span></header>
+<h1>Архив купе</h1><div class="gray">Серия № 04 · Геометрия кузова</div>
+<div class="tiles" id="tiles"></div>
+<footer><span>Демо на вымышленных моделях. Оплата отключена.</span><output id="result" aria-live="polite"></output><button id="clear">Сбросить выбор</button></footer></main>
+<dialog id="modal" aria-labelledby="heading"><div class="line"><span class="eyebrow" id="label"></span><button class="x" aria-label="Закрыть" id="close">×</button></div><h2 id="heading"></h2><p class="gray" id="sub"></p><form id="offers"></form><div class="note" id="hint">Демонстрация · Никаких списаний</div><div class="actions"><button id="cancel">Отмена</button><button class="primary" id="action">Выбрать</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const models=['Vento 72','Riva 86'];const sets=[['Для себя','PNG, один ракурс','490 ₽'],['Для проекта','SVG и PNG, три ракурса','1 490 ₽']];
+$('tiles').innerHTML=models.map((m,i)=>'<article><div class="line"><span class="eyebrow">0'+(i+1)+' / 02</span><small>Профиль</small></div><svg viewBox="0 0 420 214" aria-label="Силуэт купе"><rect width="420" height="214" rx="8" fill="'+(i?'#ddded8':'#f3e7d3')+'"/><path d="M25 160H395M25 65H395M110 32V185M310 32V185" stroke="#394857" opacity=".18" stroke-dasharray="4 4"/><path d="'+(i?'M32 113L112 108 166 62H245L308 92 380 99 389 137H37Z':'M33 114L103 96Q159 45 231 65L293 100 373 113 388 138H30Z')+'" fill="'+(i?'#284054':'#b94125')+'" stroke="#2b3441" stroke-width="2"/><path d="M130 97L174 70H231L272 97Z" fill="#faf7ec"/><path d="M210 69V98M36 122H380" stroke="#2b3441" stroke-width="2"/>'+[110,310].map(x=>'<circle cx="'+x+'" cy="134" r="26" fill="#202830"/><circle cx="'+x+'" cy="134" r="14" fill="#f3f1e7"/><circle cx="'+x+'" cy="134" r="7" fill="#52616c"/>').join('')+'</svg><h3>'+m+'</h3><button data-show="'+i+'">Посмотреть офферы</button></article>').join('');
+let current=0,mode='offers';
+function show(clear=false){
+ mode=clear?'clear':'offers';$('label').textContent=clear?'Каталог':'Офферы / '+models[current];$('heading').textContent=clear?'Сбросить выбор?':'Выберите лицензию';
+ $('sub').textContent=clear?'Можно будет выбрать другую иллюстрацию.':'Выберите подходящий формат для иллюстрации '+models[current]+'.';
+ $('offers').innerHTML=clear?'':sets.map((x,i)=>'<label class="offer"><input type="radio" name="plan" value="'+i+'" '+(i?'':'checked')+'><span><b>'+x[0]+'</b><small>'+x[1]+'</small></span><b class="price">'+x[2]+'</b></label>').join('');
+ $('action').textContent=clear?'Сбросить':'Выбрать';$('modal').showModal()
+}
+$('tiles').onclick=e=>{if(e.target.dataset.show!==undefined){current=+e.target.dataset.show;show()}};
+$('cancel').onclick=$('close').onclick=()=>$('modal').close();
+$('clear').onclick=()=>show(true);
+$('action').onclick=()=>{$('result').textContent=mode==='clear'?'':models[current]+' · '+sets[$('offers').elements.plan.value][0];$('modal').close()};
+</script></html>

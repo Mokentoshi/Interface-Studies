@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Форма · Производство</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#213544;background:#f4f6f7;font:14px/1.45 "Segoe UI",sans-serif}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:none;background:none}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #21b5aa}
+body>header,nav,main>.line,.row,.tools,.tabs,.spread,footer,.tabbar{display:flex;align-items:center;gap:12px}.spread,body>header,footer,.tabbar,main>.line{justify-content:space-between}
+body>header{height:74px;padding:0 5%;background:#102e36;color:white}
+.brand{font-size:23px;letter-spacing:-.7px;font-weight:650;display:flex;align-items:center;gap:10px}.mark{width:26px;height:26px;border-radius:9px 2px;background:#67e1cb;transform:rotate(-12deg);box-shadow:inset 7px 7px #408981}
+nav{height:100%;margin-right:auto;margin-left:5%;gap:30px;color:#bed2d5}nav span{display:flex;align-items:center;height:100%}nav .on{color:white;border-bottom:3px solid #67e1cb}
+.avatar{background:#d7f0eb;color:#08655c;display:inline-grid;place-items:center;border-radius:50%;width:32px;height:32px;font-size:12px;font-weight:650}
+main{width:90%;max-width:1450px;margin:30px auto}.muted,small,footer{color:#60727d}small{font-size:13px}
+h1{font-size:32px;line-height:1.15;letter-spacing:-1px;margin:5px 0 0}.primary{color:white;background:#096c62;padding:11px 20px;border-radius:8px;font-weight:600}.primary:hover{background:#0b534c}
+.tabs{background:#e3e9eb;padding:4px;gap:3px;border-radius:10px}.tabs button{padding:7px 17px;border-radius:7px;color:#4a6170;font-weight:500}.tabs button[aria-pressed=true]{background:white;color:#12383b;box-shadow:0 1px 3px #162b3b20}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 23px}.summary button{border:1px solid #dfe6e9;border-radius:13px;background:white;padding:16px 21px;text-align:left;color:#536976}.summary button[aria-pressed=true]{border:1px solid #178a7a;background:#edf9f5;color:#0b675c;box-shadow:inset 0 0 0 1px #178a7a}.summary b{font-size:29px;font-weight:600;display:block;color:#193441;line-height:1.2;margin-top:8px}
+.dot{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:currentColor}
+section.panel,dialog{background:white;border:1px solid #dfe6e9;border-radius:14px;overflow:hidden}.tools{padding:16px 20px}.tools input,.tools select{padding:9px 13px;border:1px solid #cdd9de;border-radius:8px;background:white;min-width:180px}.tools input{width:34%}.tools small{margin-left:auto}.link{color:#096c62;font-weight:600}.scroller{overflow:auto}table{border-collapse:collapse;min-width:860px;width:100%;text-align:left}td,th{padding:14px 19px;border-top:1px solid #e6ebed;white-space:nowrap}th{font-size:13px;font-weight:500;background:#f6f8fa;color:#506572;padding-block:12px}tbody tr:hover{background:#f2faf8}td:first-child button{color:#06685f;padding:0;font-weight:650}.tag{padding:5px 10px;border-radius:6px;white-space:nowrap;font-size:13px;font-weight:500}.a{background:#eeedfc;color:#544e9a}.b{background:#e7f2fe;color:#235f99}.c{background:#ddf6eb;color:#05664f}.late{color:#b03b24;font-weight:600}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:18px;background:#f8fafb;border-top:1px solid #dde7ea;min-width:690px}.card{width:100%;display:block;background:white;padding:16px;border:1px solid #dfe7ea;border-radius:10px; text-align:left;margin-top:15px}.card b{display:block;margin:10px 0}.card:hover{border-color:#168172}
+footer{padding:16px 0;font-size:12px}dialog{border:none;width:min(410px,93vw);padding:24px;color:inherit;box-shadow:0 22px 80px #102e3633}dialog::backdrop{background:#102e3659}dialog h2{margin:5px 0 16px}.field{border-top:1px solid #e1e9ed;padding:12px 0}dialog .primary{margin-top:20px;width:100%}
+@media(max-width:850px){nav,.extra{display:none}.summary{grid-template-columns:1fr 1fr}.tools,.line,footer{flex-wrap:wrap}h1{font-size:26px}.tools input{width:100%}.summary button{padding:12px}.tools small{margin:0}}
+</style>
+<header><div class="brand"><i class="mark"></i>Форма</div><nav><span class="on">Производство</span><span>Клиники</span><span>Платежи</span><span>Отчёты</span></nav><div class="row"><span class="extra">Лаборатория «Маяк»</span><span class="avatar">МК</span></div></header>
+<main><div class="line"><div><small>Суббота, 12 декабря 2026</small><h1>Заказы лаборатории</h1></div><div class="tabs"><button id="grid" aria-pressed="true">Таблица</button><button id="kanban" aria-pressed="false">Доска</button></div></div>
+<div class="summary" id="summary"></div>
+<section class="panel"><div class="tools"><input type="search" id="search" aria-label="Поиск" placeholder="Номер, клиника или работа"><select id="clinic" aria-label="Клиника"><option value="">Все клиники</option></select><button class="link" id="reset">Сбросить</button><small id="count" aria-live="polite"></small></div><div class="scroller" id="data"></div></section>
+<footer><span>Учебный прототип · Все клиники и заказы вымышлены</span><span>Нажмите на номер для просмотра заказа</span></footer></main>
+<dialog id="detail"><div id="info"></div><form method="dialog"><button class="primary">Закрыть</button></form></dialog>
+<script>
+const el=id=>document.getElementById(id);
+const jobs=[
+['0428','Линия','Керамическая коронка','Е. Мирова',1,'11 дек, 18:00'],
+['0431','Парк','Модель челюсти','М. Ветров',2,'12 дек, 14:30'],
+['0435','Берег','Виниры, 4 ед.','Д. Серов',1,'12 дек, 16:00'],
+['0436','Парк','Ночная капа','А. Крылова',2,'12 дек, 17:00'],
+['0440','Линия','Мост, 3 ед.','Е. Мирова',0,'14 дек, 10:00'],
+['0441','Берег','Керамические вкладки','Д. Серов',0,'14 дек, 12:00'],
+['0444','Парк','Модель челюсти','М. Ветров',1,'15 дек, 11:00']];
+const stages=['Новые','В работе','На проверке'],colors=['#7972ce','#387ec4','#109574'];
+let stage=-1,board=false;
+for(const c of new Set(jobs.map(x=>x[1])))el('clinic').add(new Option(c,c));
+function due(j){return '<span class="'+(j[5].startsWith('11 ')?'late':'')+'">'+j[5]+'</span>'}
+function render(){
+let query=el('search').value.trim().toLowerCase().replace(/^№\s*/,'');
+let subset=jobs.filter(j=>(!el('clinic').value||el('clinic').value===j[1])&&j.slice(0,3).join(' ').toLowerCase().includes(query));
+el('summary').innerHTML=['Все заказы',...stages].map((s,i)=>'<button data-stage="'+(i-1)+'" aria-pressed="'+(stage===i-1)+'"><i class="dot" style="color:'+(colors[i-1]||'#186c60')+'"></i>'+s+'<b>'+subset.filter(j=>!i||j[4]===i-1).length+'</b></button>').join('');
+const shown=subset.filter(j=>stage<0||stage===j[4]);
+el('count').textContent='Показано '+shown.length+' из '+jobs.length;
+el('grid').setAttribute('aria-pressed',!board);el('kanban').setAttribute('aria-pressed',board);
+el('data').innerHTML=!shown.length?'<p style="padding:18px">Заказов по этим условиям нет. Измените фильтры.</p>':board?'<div class="board">'+stages.map((s,k)=>'<div><span class="tag '+('abc'[k])+'">'+s+'</span>'+shown.filter(j=>j[4]===k).map(j=>'<button class="card" data-id="'+j[0]+'"><div class="spread">№ '+j[0]+'<small>'+j[1]+'</small></div><b>'+j[2]+'</b>'+due(j)+'</button>').join('')+'</div>').join('')+'</div>':'<table><thead><tr>'+['Заказ','Клиника','Работа','Техник','Этап','Сдать до'].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+shown.map(j=>'<tr><td><button data-id="'+j[0]+'">№ '+j[0]+'</button></td><td>'+j[1]+'</td><td>'+j[2]+'</td><td>'+j[3]+'</td><td><span class="tag '+('abc'[j[4]])+'">'+stages[j[4]]+'</span></td><td>'+due(j)+'</td></tr>').join('')+'</tbody></table>'}
+el('summary').onclick=e=>{let b=e.target.closest('button');if(b){stage=+b.dataset.stage;render();el('summary').children[stage+1].focus()}};
+el('grid').onclick=()=>{board=false;render()};el('kanban').onclick=()=>{board=true;render()};
+el('search').oninput=el('clinic').onchange=render;
+el('reset').onclick=()=>{stage=-1;el('search').value=el('clinic').value='';render()};
+el('data').onclick=e=>{let b=e.target.closest('button');if(!b)return;let j=jobs.find(j=>j[0]===b.dataset.id);el('info').innerHTML='<small>Заказ № '+j[0]+'</small><h2>'+j[2]+'</h2>'+['Клиника','Техник','Этап','Сдать до'].map((l,i)=>'<div class="spread field"><span class="muted">'+l+'</span>'+[j[1],j[3],stages[j[4]],due(j)][i]+'</div>').join('');el('detail').showModal()};
+render();
+</script></html>
